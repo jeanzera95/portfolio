@@ -5,7 +5,7 @@ Para mudar o texto do site, edite este arquivo (não precisa mexer no HTML).
 
 # >>> Coloque aqui o seu usuário do GitHub (ex.: "jeanarruda").
 # Os projetos públicos aparecem automaticamente na seção "Projetos".
-GITHUB_USUARIO = ""
+GITHUB_USUARIO = "jeanzera95"
 
 PERFIL = {
     "nome": "Jean Antônio Arruda",
