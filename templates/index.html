@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ perfil.nome }} · {{ perfil.titulo }}</title>
+  <meta name="description" content="{{ perfil.resumo }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="fundo" aria-hidden="true">
+    <span class="bolha b1"></span><span class="bolha b2"></span><span class="bolha b3"></span>
+  </div>
+
+  <header class="topo">
+    <a href="#inicio" class="logo">JA<span>.</span></a>
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato" class="btn btn-pequeno">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INÍCIO -->
+    <section id="inicio" class="hero">
+      <p class="saudacao revelar">Olá, eu sou</p>
+      <h1 class="revelar">{{ perfil.nome }}</h1>
+      <h2 class="revelar">
+        <span class="digitando" data-frases='{{ perfil.frases | tojson }}'></span><span class="cursor">|</span>
+      </h2>
+      <p class="hero-texto revelar">{{ perfil.titulo }} · {{ perfil.cidade }}</p>
+      <div class="hero-botoes revelar">
+        <a href="#projetos" class="btn">Ver projetos</a>
+        <a href="#contato" class="btn btn-contorno">Fale comigo</a>
+      </div>
+      <a href="#sobre" class="rolar" aria-label="Rolar para baixo"><span></span></a>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="secao">
+      <h2 class="titulo-secao revelar"><span>01.</span> Sobre mim</h2>
+      <div class="sobre-grade">
+        <p class="sobre-texto revelar">{{ perfil.resumo }}</p>
+        <div class="numeros">
+          {% for n in numeros %}
+          <div class="cartao numero revelar">
+            <strong>{{ n.valor }}</strong>
+            <span>{{ n.rotulo }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades" class="secao">
+      <h2 class="titulo-secao revelar"><span>02.</span> Habilidades</h2>
+      <div class="grade-4">
+        {% for h in habilidades %}
+        <div class="cartao revelar">
+          <div class="icone">{{ h.icone }}</div>
+          <h3>{{ h.grupo }}</h3>
+          <ul class="chips">
+            {% for item in h.itens %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+      <h3 class="subtitulo revelar">Certificações</h3>
+      <ul class="chips chips-grandes revelar">
+        {% for c in certificacoes %}<li>🏅 {{ c }}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <!-- EXPERIÊNCIA E FORMAÇÃO -->
+    <section id="experiencia" class="secao">
+      <h2 class="titulo-secao revelar"><span>03.</span> Experiência & Formação</h2>
+      <div class="linha-tempo">
+        {% for e in experiencias %}
+        <div class="item-tempo revelar">
+          <span class="periodo">{{ e.periodo }}</span>
+          <h3>{{ e.cargo }}</h3>
+          <p class="local">{{ e.empresa }}</p>
+          <ul>{% for p in e.pontos %}<li>{{ p }}</li>{% endfor %}</ul>
+        </div>
+        {% endfor %}
+        {% for f in formacao %}
+        <div class="item-tempo revelar">
+          <span class="periodo">{{ f.periodo }} · {{ f.status }}</span>
+          <h3>🎓 {{ f.curso }}</h3>
+          <p class="local">{{ f.local }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="secao">
+      <h2 class="titulo-secao revelar"><span>04.</span> Projetos</h2>
+      <div class="grade-3">
+        {% for p in projetos %}
+        <article class="cartao projeto revelar">
+          <div class="projeto-topo">
+            <span class="pasta">📁</span>
+            <div class="projeto-links">
+              {% if p.estrelas %}<span title="Estrelas">⭐ {{ p.estrelas }}</span>{% endif %}
+              {% if p.site %}<a href="{{ p.site }}" target="_blank" rel="noopener">Site ↗</a>{% endif %}
+              {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">Código ↗</a>{% endif %}
+            </div>
+          </div>
+          <h3>{{ p.nome }}</h3>
+          <p>{{ p.descricao }}</p>
+          <ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+        </article>
+        {% endfor %}
+      </div>
+      {% if github %}
+      <div class="centro revelar">
+        <a href="https://github.com/{{ github }}" target="_blank" rel="noopener" class="btn btn-contorno">Ver tudo no GitHub ↗</a>
+      </div>
+      {% endif %}
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="secao contato">
+      <h2 class="titulo-secao revelar"><span>05.</span> Contato</h2>
+      <p class="contato-texto revelar">Estou aberto a novas oportunidades em TI. Vamos conversar?</p>
+      <div class="hero-botoes revelar">
+        <a href="mailto:{{ perfil.email }}" class="btn">✉️ {{ perfil.email }}</a>
+        {% if perfil.whatsapp %}<a href="https://wa.me/{{ perfil.whatsapp }}" target="_blank" rel="noopener" class="btn btn-contorno">💬 WhatsApp</a>{% endif %}
+        {% if perfil.linkedin %}<a href="{{ perfil.linkedin }}" target="_blank" rel="noopener" class="btn btn-contorno">LinkedIn</a>{% endif %}
+        {% if github %}<a href="https://github.com/{{ github }}" target="_blank" rel="noopener" class="btn btn-contorno">GitHub</a>{% endif %}
+        {% if perfil.curriculo_pdf %}<a href="{{ perfil.curriculo_pdf }}" target="_blank" class="btn btn-contorno">📄 Currículo</a>{% endif %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Feito com Python + Flask por {{ perfil.nome }} · {{ ano }}
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
